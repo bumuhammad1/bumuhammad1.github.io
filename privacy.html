@@ -1,58 +1,451 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سياسة الخصوصية - BuMuhammad</title>
+  <title>سياسة الخصوصية — BuMuhammad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #09090b;
+      --card: #ffffff;
+      --card-fg: #09090b;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --border: #e4e4e7;
+      --accent: #f4f4f5;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+      --badge-bg: #f4f4f5;
+      --badge-border: #e4e4e7;
+    }
+
+    html.dark {
+      --bg: #09090b;
+      --fg: #fafafa;
+      --card: #09090b;
+      --card-fg: #fafafa;
+      --muted: #18181b;
+      --muted-fg: #a1a1aa;
+      --border: #27272a;
+      --accent: #18181b;
+      --primary: #fafafa;
+      --primary-fg: #18181b;
+      --badge-bg: #18181b;
+      --badge-border: #27272a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.8;
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 20px;
-      color: #1f2937;
-      background-color: #f9fafb;
+      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--accent);
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    .hero {
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 9999px;
+      background-color: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--muted-fg);
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #10b981;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted-fg);
+      max-width: 660px;
+    }
+
+    .hero-desc strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
     .card {
-      background: #ffffff;
-      padding: 32px;
-      border-radius: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.15s ease;
     }
-    h1 { font-size: 24px; margin-bottom: 8px; color: #111827; }
-    h2 { font-size: 18px; margin-top: 24px; color: #111827; border-bottom: 1px solid #f3f4f6; padding-bottom: 6px; }
-    p, li { margin: 10px 0; color: #4b5563; }
-    ul { padding-right: 20px; }
-    .date { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--fg) 25%, var(--border));
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--muted);
+      display: grid;
+      place-items: center;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--muted-fg);
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .list li {
+      position: relative;
+      padding-right: 20px;
+      font-size: 14.5px;
+      color: var(--muted-fg);
+    }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 11px;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background-color: var(--fg);
+      opacity: 0.7;
+    }
+
+    .list li strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .contact-card {
+      margin-top: 20px;
+      background-color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-info h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .contact-info p {
+      font-size: 13.5px;
+      margin: 0;
+    }
+
+    .email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background-color: var(--primary);
+      color: var(--primary-fg);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .email-btn:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted-fg);
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 32px 16px 60px; }
+      .card { padding: 20px; }
+      .email-btn { width: 100%; justify-content: center; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>سياسة الخصوصية لتطبيقات ومواقع BuMuhammad</h1>
-    <div class="date">آخر تحديث: ديسمبر 2026</div>
 
-    <p>تنطبق سياسة الخصوصية هذه على جميع التطبيقات والخدمات الإلكترونية المنشورة تحت اسم المطور <strong>BuMuhammad</strong> على متجر Google Play وعلى النطاق <strong>bumuhammad1.github.io</strong> (بما في ذلك تطبيق دفتر القروض والتطبيقات المرتبطة به).</p>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="https://bumuhammad1.github.io" class="brand">
+        <span class="brand-icon">B</span>
+        <span>BuMuhammad</span>
+      </a>
+      <button class="theme-btn" id="themeToggle" aria-label="تبديل المظهر" title="تبديل المظهر">
+        <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="moonIcon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
 
-    <h2>1. البيانات التي نجمعها وكيفية استخدامها</h2>
-    <p>نحن نحترم خصوصية المستخدمين ولا نجمع إلا الحد الأدنى من البيانات اللازمة لتشغيل ميزات التطبيق:</p>
-    <ul>
-      <li><strong>بيانات الحساب:</strong> عند اختيار تسجيل الدخول بحساب Google، يتم حفظ البريد الإلكتروني والاسم ومعرّف المستخدم لربط بياناتك ومزامنتها.</li>
-      <li><strong>البيانات والملفات المدخلة:</strong> السجلات المالية أو الدراسية والملفات المرفقة (مثل مستندات PDF، الصور، وملفات النسخ الاحتياطي) التي يرفعها المستخدم تُستخدم حصراً لعرضها وإدارتها لصالح المستخدم نفسه.</li>
-      <li><strong>عدم مشاركة البيانات:</strong> لا يتم بيع أو تأجير أو مشاركة أي بيانات شخصية أو ملفات مع أي أطراف خارجية أو شبكات إعلانية.</li>
-    </ul>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>وثيقة رسمية معتمدة • آخر تحديث: ديسمبر 2026</span>
+      </div>
+      <h1>سياسة الخصوصية</h1>
+      <p class="hero-desc">
+        تنطبق هذه السياسة على جميع التطبيقات والخدمات المنشورة تحت اسم المطور <strong>BuMuhammad</strong> على متجر Google Play وعلى النطاق <strong>bumuhammad1.github.io</strong> (بما في ذلك تطبيق دفتر القروض والتطبيقات المرتبطة به).
+      </p>
+    </section>
 
-    <h2>2. التخزين السحابي والملفات المحلية</h2>
-    <ul>
-      <li><strong>المزامنة السحابية:</strong> تُحفظ البيانات والملفات المرفوعة بشكل مشفر وآمن عبر بنية <strong>Google Firebase</strong> السحابية لتمكين المستخدم من الوصول إلى سجلاته من أجهزته.</li>
-      <li><strong>التصدير والتنزيل:</strong> يتيح التطبيق للمستخدم تصدير وتنزيل تقاريره وملفاته (مثل PDF والنسخ الاحتياطية) مباشرة إلى مساحة التخزين المحلية في جهازه باختياره.</li>
-    </ul>
+    <div class="grid">
+      <article class="card">
+        <div class="card-header">
+          <div class="icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h2>1. البيانات التي نجمعها وكيفية استخدامها</h2>
+        </div>
+        <p>نلتزم بالحد الأدنى من جمع البيانات لتشغيل الوظائف الأساسية للتطبيق فقط:</p>
+        <ul class="list">
+          <li><strong>بيانات الحساب:</strong> عند تسجيل الدخول بحساب Google، يُحفظ البريد الإلكتروني والاسم ومعرّف المستخدم لربط بياناتك ومزامنتها.</li>
+          <li><strong>السجلات والملفات:</strong> البيانات المالية أو الدراسية والملفات المرفقة (مثل مستندات PDF، الصور، وملفات النسخ الاحتياطي) تُستخدم حصراً لعرضها وإدارتها لصالح المستخدم.</li>
+          <li><strong>عدم مشاركة البيانات:</strong> لا يتم بيع أو تأجير أو مشاركة أي بيانات شخصية أو ملفات مع أي أطراف خارجية أو شبكات إعلانية.</li>
+        </ul>
+      </article>
 
-    <h2>3. الإعلانات وأدوات التتبع</h2>
-    <p>جميع تطبيقاتنا خالية تماماً من الإعلانات التجارية، ولا نستخدم أي أدوات تتبع إعلانية أو ملفات تعريف ارتباط لتتبع نشاط المستخدم خارج التطبيق.</p>
+      <article class="card">
+        <div class="card-header">
+          <div class="icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+            </svg>
+          </div>
+          <h2>2. التخزين السحابي والملفات المحلية</h2>
+        </div>
+        <ul class="list">
+          <li><strong>المزامنة السحابية:</strong> تُحفظ البيانات والملفات المرفوعة بشكل مشفر وآمن عبر بنية <strong>Google Firebase</strong> السحابية لتمكين الوصول إليها عبر أجهزتك.</li>
+          <li><strong>التصدير والتنزيل:</strong> يتيح التطبيق تصدير وتنزيل التقارير والملفات (مثل PDF والنسخ الاحتياطية) مباشرة إلى مساحة التخزين المحلية في جهازك باختيارك.</li>
+        </ul>
+      </article>
 
-    <h2>4. حذف الحساب والبيانات</h2>
-    <p>يملك المستخدم التحكم الكامل في بياناته ويمكنه حذف حسابه وكافة سجلاته وملفاته المخزنة على السحابة نهائياً في أي وقت عبر زر <strong>حذف الحساب والبيانات</strong> المتوفر داخل إعدادات التطبيق. كما يمكن طلب الحذف أو الاستفسار عبر البريد الإلكتروني: <strong>zafar5520@gmail.com</strong></p>
-  </div>
+      <article class="card">
+        <div class="card-header">
+          <div class="icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <h2>3. الإعلانات وأدوات التتبع</h2>
+        </div>
+        <p>جميع تطبيقاتنا خالية تماماً من الإعلانات التجارية، ولا نستخدم أي أدوات تتبع إعلانية أو ملفات تعريف ارتباط لتتبع نشاط المستخدم خارج التطبيق.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div class="icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"></path>
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+            </svg>
+          </div>
+          <h2>4. حذف الحساب والبيانات</h2>
+        </div>
+        <p>يملك المستخدم التحكم الكامل في بياناته ويمكنه حذف حسابه وكافة سجلاته وملفاته المخزنة على السحابة نهائياً في أي وقت عبر زر <strong>حذف الحساب والبيانات</strong> المتوفر داخل إعدادات التطبيق.</p>
+      </article>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-info">
+        <h3>التواصل والدعم الفني</h3>
+        <p>لأي استفسار بخصوص الخصوصية أو طلب حذف البيانات يدوياً</p>
+      </div>
+      <a href="mailto:zafar5520@gmail.com" class="email-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+        <span>zafar5520@gmail.com</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>© 2026 BuMuhammad. جميع الحقوق محفوظة.</span>
+      <span>bumuhammad1.github.io</span>
+    </footer>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function updateIcons() {
+      const isDark = html.classList.contains('dark');
+      sunIcon.style.display = isDark ? 'block' : 'none';
+      moonIcon.style.display = isDark ? 'none' : 'block';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      updateIcons();
+    });
+
+    updateIcons();
+  </script>
 </body>
 </html>
